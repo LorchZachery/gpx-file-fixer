@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Planner" xmlns="http://www.topografix.com/GPX/1/1">
+<rte><name>Planned loop</name>
+<rtept lat="47.0000" lon="8.0000"><name>Start</name></rtept>
+<rtept lat="47.0010" lon="8.0005"/>
+<rtept lat="47.0020" lon="8.0010"/>
+<rtept lat="47.0030" lon="8.0015"><name>Turn left</name></rtept>
+<rtept lat="47.0030" lon="8.0030"/>
+<rtept lat="47.0030" lon="8.0045"><name>Finish</name></rtept>
+</rte>
+</gpx>

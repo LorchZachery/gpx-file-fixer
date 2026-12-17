@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<gpx version="1.0" creator="Old Logger" xmlns="http://www.topografix.com/GPX/1/0">
+<name>Old format</name>
+<author>Someone</author>
+<email>someone@example.org</email>
+<url>https://example.org/</url>
+<urlname>Home</urlname>
+<time>2004-05-01T10:00:00Z</time>
+<bounds minlat="0" minlon="0" maxlat="1" maxlon="1"/>
+<wpt lat="45.5" lon="7.25"><name>Hut</name><url>https://example.org/hut</url></wpt>
+<rte><name>Planned</name><rtept lat="45.5" lon="7.25"><name>A</name></rtept><rtept lat="45.51" lon="7.26"/></rte>
+<trk><name>Log</name><number>1</number><trkseg>
+<trkpt lat="45.5" lon="7.25"><ele>2000</ele><time>2004-05-01T10:00:00Z</time><course>90</course><speed>1.2</speed></trkpt>
+<trkpt lat="45.501" lon="7.251"><ele>2010</ele><time>2004-05-01T10:01:00+02:00</time><speed>1.3</speed></trkpt>
+<trkpt lat="45.502" lon="7.252"><ele>2020</ele><time>2004-05-01T10:02:30.5Z</time></trkpt>
+</trkseg></trk>
+</gpx>

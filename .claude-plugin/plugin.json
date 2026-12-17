@@ -1,0 +1,33 @@
+{
+  "name": "gpx-file-fixer",
+  "version": "1.0.0",
+  "description": "GPX file fixer and editor: merge GPX files, combine GPX files into one, convert KML, KMZ, GeoJSON, TCX and FIT to GPX, reduce GPX points and file size, add elevation, trim, split, reverse, remove GPS spikes and pauses, convert routes and tracks, and strip personal data. Tested Python scripts report every change.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/gpx-file-fixer",
+  "repository": "https://github.com/LorchZachery/gpx-file-fixer",
+  "license": "MIT",
+  "keywords": [
+    "merge gpx files",
+    "combine gpx files into one",
+    "gpx editor",
+    "convert kml to gpx",
+    "kmz to gpx",
+    "fit to gpx converter",
+    "tcx to gpx",
+    "gpx to geojson",
+    "reduce gpx points",
+    "reduce gpx file size",
+    "gpx file too large",
+    "add elevation to gpx",
+    "trim gpx file",
+    "split gpx file",
+    "reverse gpx route",
+    "remove gps spikes",
+    "gpx route to track",
+    "remove timestamps from gpx",
+    "repair gpx file"
+  ]
+}

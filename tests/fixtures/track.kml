@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document><name>KML test</name>
+<Placemark><name>Ridge line</name><description>Planned</description>
+<LineString><tessellate>1</tessellate><coordinates>
+-121.5,46.0,1000 -121.5,46.01,1100
+-121.49, 46.02, 1200
+</coordinates></LineString></Placemark>
+<Placemark><name>Summit</name><Point><coordinates>-121.49,46.02,1200</coordinates></Point></Placemark>
+<Placemark><name>Lake</name><Polygon><outerBoundaryIs><LinearRing><coordinates>-121.4,46,0 -121.41,46,0 -121.41,46.01,0 -121.4,46,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Two parts</name><MultiGeometry>
+<LineString><coordinates>8.0,47.0 8.001,47.001</coordinates></LineString>
+<LineString><coordinates>8.002,47.002 8.003,47.003</coordinates></LineString>
+</MultiGeometry></Placemark>
+</Document></kml>

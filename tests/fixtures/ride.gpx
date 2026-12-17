@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Test Device 1000" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <metadata>
+    <name>Morning ride</name>
+    <desc>Two segments with a coffee stop</desc>
+    <author><name>Example Rider</name><email id="rider" domain="example.com"/></author>
+    <link href="https://example.com/ride"><text>Ride page</text></link>
+    <time>2026-07-18T06:00:00Z</time>
+    <bounds minlat="0" minlon="0" maxlat="1" maxlon="1"/>
+  </metadata>
+  <wpt lat="46.0000" lon="-121.5000"><ele>1000</ele><name>Start</name><sym>Flag</sym></wpt>
+  <wpt lat="46.0100" lon="-121.5000"><name>Cafe</name><desc>Coffee</desc></wpt>
+  <trk>
+    <name>Morning ride</name>
+    <type>cycling</type>
+    <trkseg>
+      <trkpt lat="46.0000" lon="-121.5000"><ele>1000.0</ele><time>2026-07-18T06:00:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>120</gpxtpx:hr><gpxtpx:cad>80</gpxtpx:cad></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="46.0020" lon="-121.5000"><ele>1010.0</ele><time>2026-07-18T06:01:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>125</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="46.0040" lon="-121.5000"><ele>1020.0</ele><time>2026-07-18T06:02:00Z</time></trkpt>
+      <trkpt lat="46.0060" lon="-121.5000"><ele>1030.0</ele><time>2026-07-18T06:03:00Z</time></trkpt>
+      <trkpt lat="46.0080" lon="-121.5000"><ele>1040.0</ele><time>2026-07-18T06:04:00Z</time></trkpt>
+      <trkpt lat="46.0100" lon="-121.5000"><ele>1050.0</ele><time>2026-07-18T06:05:00Z</time></trkpt>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="46.0100" lon="-121.5000"><ele>1050.0</ele><time>2026-07-18T06:35:00Z</time></trkpt>
+      <trkpt lat="46.0100" lon="-121.4970"><ele>1045.0</ele><time>2026-07-18T06:36:00Z</time></trkpt>
+      <trkpt lat="46.0100" lon="-121.4940"><ele>1040.0</ele><time>2026-07-18T06:37:00Z</time></trkpt>
+      <trkpt lat="46.0100" lon="-121.4910"><ele>1035.0</ele><time>2026-07-18T06:38:00Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

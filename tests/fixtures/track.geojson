@@ -1,0 +1,8 @@
+{"type":"FeatureCollection","name":"GeoJSON test","features":[
+{"type":"Feature","properties":{"name":"Walk","coordTimes":["2026-07-18T06:00:00Z","2026-07-18T06:01:00Z","2026-07-18T06:02:00Z"]},
+ "geometry":{"type":"LineString","coordinates":[[-121.5,46.0,1000],[-121.5,46.001,1005],[-121.5,46.002,1010]]}},
+{"type":"Feature","properties":{"name":"Split line"},
+ "geometry":{"type":"MultiLineString","coordinates":[[[8.0,47.0],[8.001,47.001]],[[8.002,47.002],[8.003,47.003]]]}},
+{"type":"Feature","properties":{"name":"Viewpoint","description":"Nice"},"geometry":{"type":"Point","coordinates":[-121.5,46.002,1010]}},
+{"type":"Feature","properties":{"name":"Area"},"geometry":{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]]]}}
+]}
