@@ -2,6 +2,8 @@
 
 An open-source **AI agent skill** that fixes, edits and converts GPS track files. Give your AI assistant a GPX, KML, KMZ, GeoJSON, TCX or Garmin FIT file and ask in plain words: merge these rides, make this file small enough for my GPS, add elevation, cut off the drive home, split this trip by day, turn it around, remove the GPS spikes, strip my timestamps before I share it.
 
+**[GPX file fixer guide and FAQ on lorchlabs.com](https://lorchlabs.com/skills/gpx-file-fixer)**
+
 A chat assistant can't reliably rewrite a file with 5,000 or 100,000 track points by hand. This skill gives it **tested, deterministic Python scripts** that do the work and report exactly what changed: points, distance and elevation gain before and after, and anything that could not be carried over.
 
 Works with **Claude Code, Claude.ai, ChatGPT, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI** and any agent that supports the open [Agent Skills](https://agentskills.io) format. The scripts are plain Python 3.9+ with no dependencies.

@@ -1,11 +1,11 @@
 ---
 name: gpx-file-fixer
-description: GPX file fixer and GPX editor that edits GPS track files with tested scripts instead of hand-editing thousands of points. Reads GPX 1.0 and 1.1, KML, KMZ, GeoJSON, TCX and Garmin FIT; writes GPX, GeoJSON, KML and KMZ. Use when someone wants to merge GPX files or combine GPX files into one, convert KML to GPX, needs a FIT to GPX converter or TCX to GPX, wants to reduce GPX points or reduce GPX file size because a GPX file is too large for a GPS device, watch or app, add elevation to GPX, trim a GPX file, split a GPX track by day, time gap, distance or at a waypoint, reverse a GPX route, remove GPS spikes, pauses or duplicate points, convert a route to a track or a track to a route, inspect a GPX file (distance, elevation gain, time gaps, multiple tracks), repair a damaged GPX, or strip timestamps and personal data from a GPX before sharing. Use it for how-to questions too, before the file is shared. Every change is reported as points and distance before and after; nothing is dropped silently.
+description: "GPX file fixer and GPX editor that edits GPS track files with tested scripts instead of hand-editing thousands of points. Use it for how-to questions too, such as how do I merge two GPX files into one (day 1 and day 2 recorded separately): it merges them and reports what changed. Reads GPX 1.0 and 1.1, KML, KMZ, GeoJSON, TCX and Garmin FIT; writes GPX, GeoJSON, KML and KMZ. Use when someone wants to merge or combine GPX files, convert KML to GPX or GPX to KML, a FIT to GPX or TCX to GPX converter, to reduce GPX points or reduce GPX file size (a free, local alternative to online tools) because a file is too large for a GPS device, watch or app, add elevation to GPX, trim a GPX file, split a GPX track by day, time gap, distance or waypoint, reverse a route, remove GPS spikes, pauses or duplicate points, inspect a GPX file (distance, elevation gain, time gaps), repair a damaged GPX, or strip timestamps and personal data before sharing. Reports points and distance before and after."
 license: MIT
 compatibility: Python 3.9+ standard library for the scripts. Network access to elevation-tiles-prod.s3.amazonaws.com is needed only to add elevation; everything else works offline.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # GPX File Fixer
