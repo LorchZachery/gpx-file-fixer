@@ -303,7 +303,7 @@ class F11CleanErrors(TempDirCase):
             gk.read_file(p)
 
     def test_deeply_nested_json(self):
-        p = self.write("deep.geojson", '{"type":"LineString","coordinates":' + "[" * 100000 + "]" * 100000 + "}")
+        p = self.write("deep.geojson", '{"type":"LineString","coordinates":' + "[" * 1000000 + "]" * 1000000 + "}")
         with self.assertRaises(gk.GpxError) as cm:
             gk.read_file(p)
         self.assertIn("nested too deeply", str(cm.exception))
