@@ -163,6 +163,9 @@ class Terrain:
                 + e01 * (1 - fx) * fy + e11 * fx * fy)
 
 
+MAX_FILL_OFFSET_M = 150.0  # beyond this the recorded values are suspect; warn instead of shifting
+
+
 def apply(doc, mode="replace", terrain=None, waypoints=True):
     """Change elevations in place. Returns a dict of counts and differences."""
     targets = [(p, False) for p in doc.all_points()] + [(w, True) for w in (doc.waypoints if waypoints else [])]
@@ -174,6 +177,31 @@ def apply(doc, mode="replace", terrain=None, waypoints=True):
                 res["waypoints" if is_wpt else "changed"] += 1
         return res
     cache = {}
+    offset = 0.0
+    if mode == "add":
+        recorded = [p for p, is_wpt in targets if not is_wpt and p.ele is not None]
+        missing = any(p.ele is None for p, _ in targets)
+        if recorded and missing:
+            # Recorded elevations (often barometric) can sit tens of meters off the terrain model.
+            # Filling gaps with raw terrain values would add a false step (and false climbing) at
+            # each join, so shift the filled values by the median recorded-minus-terrain offset.
+            step = max(1, len(recorded) // 200)
+            d = []
+            for p in recorded[::step]:
+                key = (round(p.lat, 7), round(p.lon, 7))
+                if key not in cache:
+                    cache[key] = terrain.elevation(p.lat, p.lon)
+                if cache[key] is not None:
+                    d.append(p.ele - cache[key])
+            if d:
+                d.sort()
+                med = d[len(d) // 2] if len(d) % 2 else (d[len(d) // 2 - 1] + d[len(d) // 2]) / 2
+                if 3 <= abs(med) <= MAX_FILL_OFFSET_M:
+                    offset = med
+                    res["offset_m"] = round(offset, 1)
+                    res["offset_points"] = len(d)
+                elif abs(med) > MAX_FILL_OFFSET_M:
+                    res["offset_too_large_m"] = round(med, 1)
     for p, is_wpt in targets:
         if mode == "add" and p.ele is not None:
             continue
@@ -184,7 +212,7 @@ def apply(doc, mode="replace", terrain=None, waypoints=True):
         if e is None:
             res["skipped_polar"] += 1
             continue
-        e = round(e, 1)
+        e = round(e + (offset if not is_wpt else 0.0), 1)
         if p.ele is not None:
             res["diffs"].append(e - p.ele)
         p.ele = e
@@ -232,6 +260,15 @@ def main(argv=None):
             changes.append(f"Compared with the old values on {len(d):,} point(s): mean absolute difference "
                            f"{mean:.1f} m, largest {max(abs(x) for x in d):.1f} m, average shift {bias:+.1f} m "
                            "(terrain minus old).")
+        if res.get("offset_m"):
+            changes.append(f"The recorded elevations sit {res['offset_m']:+.1f} m from the terrain model (median of "
+                           f"{res['offset_points']:,} recorded point(s)), so the filled track points were shifted by "
+                           "that much to avoid a false step at each join. Use --mode replace to put every point on "
+                           "the terrain model instead.")
+        if res.get("offset_too_large_m") is not None:
+            warnings.append(f"The recorded elevations differ from the terrain model by {res['offset_too_large_m']:+.0f} m "
+                            "(median), so the filled points will not line up with them and the elevation gain will "
+                            "include false steps. Use --mode replace to put every point on the terrain model.")
         if res["skipped_polar"]:
             warnings.append(f"{res['skipped_polar']} point(s) beyond 85 degrees latitude have no tile coverage "
                             "and were left unchanged.")
@@ -239,6 +276,8 @@ def main(argv=None):
                         "several meters in steep terrain, on bridges, in tunnels and near cliffs.")
     rep = {"tool": "elevation", "title": f"Elevation ({args.mode})", "inputs": [args.input],
            "changes": changes, "warnings": warnings}
+    if res.get("offset_m") is not None:
+        rep["fill_offset_m"] = res["offset_m"]
     if res.get("diffs"):
         d = res["diffs"]
         rep["difference_m"] = {"mean_abs": round(sum(abs(x) for x in d) / len(d), 2),

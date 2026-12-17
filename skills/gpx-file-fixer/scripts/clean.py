@@ -11,7 +11,9 @@
   --pauses      points recorded while standing still (within --pause-radius-m for
                 at least --min-pause-s); the first and last point of each stop are
                 kept, so total time is unchanged
-With no option, --spikes and --duplicates run. Every removal is counted.
+With no option, --spikes and --duplicates run. Naming any of the three runs only
+those named: for pauses as well, use --spikes --duplicates --pauses. Every removal
+is counted.
 
 Examples:
   python3 scripts/clean.py run.gpx
@@ -91,17 +93,21 @@ def remove_pauses(doc, radius_m=10.0, min_pause_s=60.0):
 def main(argv=None):
     p = gk.parser(__doc__.split("\n\n")[0], __doc__.split("\n\n", 1)[1])
     p.add_argument("input")
-    p.add_argument("--spikes", action="store_true")
-    p.add_argument("--duplicates", action="store_true")
-    p.add_argument("--pauses", action="store_true")
+    p.add_argument("--spikes", action="store_true", help="remove GPS spikes (on by default when no step is named)")
+    p.add_argument("--duplicates", action="store_true",
+                   help="remove duplicate points (on by default when no step is named)")
+    p.add_argument("--pauses", action="store_true",
+                   help="remove points recorded while standing still; runs only the steps named, so add "
+                        "--spikes --duplicates to keep those")
     p.add_argument("--max-speed-kmh", type=float, default=200.0,
                    help="faster than this, out and back, is a spike (default 200; 30-50 for walking)")
     p.add_argument("--max-jump-m", type=float, default=500.0,
                    help="without timestamps: an out-and-back jump longer than this is a spike (default 500)")
     p.add_argument("--max-ele-jump-m", type=float, default=75.0,
                    help="elevation jump that counts as a spike (default 75)")
-    p.add_argument("--pause-radius-m", type=float, default=10.0)
-    p.add_argument("--min-pause-s", type=float, default=60.0)
+    p.add_argument("--pause-radius-m", type=float, default=10.0,
+                   help="a stop is movement within this radius (default 10)")
+    p.add_argument("--min-pause-s", type=float, default=60.0, help="shortest stop that is removed (default 60)")
     gk.add_output_args(p)
     args = p.parse_args(argv)
     if not (args.spikes or args.duplicates or args.pauses):

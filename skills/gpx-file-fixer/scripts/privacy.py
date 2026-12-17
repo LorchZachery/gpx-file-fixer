@@ -62,6 +62,26 @@ DATE_RE = re.compile(r"(?<![0-9A-Za-z])(?:" + "|".join(_DATE_PATTERNS) + r")(?![
 LEFTOVER = re.compile(r"^[\s#\-_.,;:()\[\]/]*\d{0,3}[\s#\-_.,;:()\[\]/]*$")
 
 
+# Names apps generate from the start time ("Friday Evening Run", "Sunday Morning Ride") still tell
+# people when you are usually away; flagged, not changed, because the user may have chosen them.
+WHEN_RE = re.compile(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|afternoon|"
+                     r"evening|night|lunch|midday)\b", re.I)
+
+
+def when_names(doc):
+    """Names and descriptions still saying a weekday or time of day."""
+    found = []
+    for f in [ln.fields for ln in doc.lines]:
+        for k in ("name", "desc", "cmt"):
+            v = f.get(k)
+            if v and WHEN_RE.search(v) and v not in found:
+                found.append(v)
+    for e in doc.metadata:
+        if gk._local(e.tag) in ("name", "desc") and e.text and WHEN_RE.search(e.text) and e.text not in found:
+            found.append(e.text)
+    return found
+
+
 def _undate(text):
     """text with dates and times removed; None when nothing meaningful is left (a default name)."""
     new = DATE_RE.sub(" ", text)
@@ -273,6 +293,12 @@ def main(argv=None):
         warnings.append("Unless the ends were already cut off (for example with trim.py), the track still starts "
                         "and ends exactly where it was recorded; if either is a home or workplace, add "
                         "--hide-ends-m 300 (or more).")
+    if args.strip_times and not args.strip_names:
+        wn = when_names(doc)
+        if wn:
+            warnings.append("Kept name(s) that still say a weekday or time of day ("
+                            + ", ".join(repr(x) for x in wn[:3]) + "), which can show when you are usually away. "
+                            "Rename the track or add --strip-names.")
     if doc.waypoints and not args.strip_names:
         warnings.append(f"{len(doc.waypoints)} waypoint(s) kept with their names; check none mark a private place.")
     rep = {"tool": "privacy", "title": "Privacy clean-up", "inputs": [args.input],

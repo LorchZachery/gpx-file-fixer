@@ -5,13 +5,15 @@
     "url": "https://lorchlabs.com"
   },
   "metadata": {
-    "description": "GPX file fixer skill: merge, convert (KML, FIT, TCX, GeoJSON to GPX), reduce points, add elevation, trim, split, reverse and clean GPS tracks."
+    "description": "GPX file fixer skill: merge, convert (KML, FIT, TCX, GeoJSON to GPX), reduce points, add elevation, trim, split, reverse and clean GPS tracks.",
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "gpx-file-fixer",
       "source": "./",
-      "description": "Fix and convert GPS track files with tested scripts: merge GPX files, convert KML and FIT to GPX, reduce GPX points and file size, add elevation, trim, split, reverse, remove spikes and strip personal data."
+      "description": "Fix and convert GPS track files with tested scripts: merge GPX files, convert KML and FIT to GPX, reduce GPX points and file size, add elevation, trim, split, reverse, remove spikes and strip personal data.",
+      "version": "1.0.1"
     }
   ]
 }

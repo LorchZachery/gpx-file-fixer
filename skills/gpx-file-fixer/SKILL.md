@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library for the scripts. Network access to elevation-tiles-prod.s3.amazonaws.com is needed only to add elevation; everything else works offline.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # GPX File Fixer
@@ -47,7 +47,7 @@ No code execution available? Explain what the script would do and point the user
 | "Crop to this area" | `trim.py FILE --bbox=S,W,N,E` |
 | "Split GPX by day", "split at the summit / the hut", "split every 100 km" | `split.py FILE --by-day --tz Area/City`, `--at-waypoint NAME`, `--at-highest`, `--every-km 100` |
 | "Reverse GPX route", "ride it the other way" | `reverse.py FILE` |
-| "Remove GPS spikes / jumps", "remove pauses", "remove duplicate points" | `clean.py FILE` (spikes and duplicates), `--pauses` |
+| "Remove GPS spikes / jumps", "remove pauses", "remove duplicate points" | `clean.py FILE` (spikes and duplicates), `clean.py FILE --pauses` (pauses only; add `--spikes --duplicates` for all three) |
 | "Remove timestamps / personal data before sharing" | `privacy.py FILE` (add `--hide-ends-m 300` to hide home; `--keep-times` etc. to keep one thing) |
 
 ## Workflow
