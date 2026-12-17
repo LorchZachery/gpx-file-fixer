@@ -462,6 +462,21 @@ class Elevation(TempDirCase):
         code, rep, _ = run_json(elevation, p, "--cache-dir", self.path("c"), "-o", out)
         self.assertAlmostEqual(rep["difference_m"]["max_abs"], tiles.expected(46.0, -121.5) - 5, delta=0.1)
 
+    def test_add_aligns_filled_points_with_barometric_offset(self):
+        # recorded (barometric) values sit 37 m above the terrain model; filling the gap with raw
+        # terrain values used to add a 37 m false step and false climbing at each join
+        coords = [(46.0 + i * 0.0005, -121.5) for i in range(8)]
+        pts = [(la, lo, (round(tiles.expected(la, lo) + 37.0, 1) if i < 4 else None), None)
+               for i, (la, lo) in enumerate(coords)]
+        p = self.write("baro.gpx", gpx_text(pts))
+        out = self.path("o.gpx")
+        code, rep, _ = run_json(elevation, p, "--mode", "add", "--cache-dir", self.path("c"), "-o", out)
+        self.assertEqual(code, 0, rep)
+        self.assertAlmostEqual(rep["fill_offset_m"], 37.0, delta=0.2)
+        for q, (la, lo) in zip(list(gk.read_file(out).all_points())[4:], coords[4:]):
+            self.assertAlmostEqual(q.ele, tiles.expected(la, lo) + 37.0, delta=0.2)
+        self.assertIn("shifted", " ".join(rep["changes"]))
+
     def test_tile_cache_and_waypoints(self):
         cache = self.path("c")
         run(elevation, fx("ride.gpx"), "--cache-dir", cache, "-o", self.path("a.gpx"))

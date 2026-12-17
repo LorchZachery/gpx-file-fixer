@@ -433,3 +433,12 @@ class RealGpxSample(TempDirCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Round2Privacy(TempDirCase):
+    def test_weekday_names_are_flagged(self):
+        p = self.write("r.gpx", gpx_text([(46.0, -121.5, None, None), (46.01, -121.5, None, None)])
+                       .replace("<name>T</name>", "<name>Friday Evening Run</name>", 1))
+        code, rep, _ = run_json(privacy, p, "-o", self.path("o.gpx"))
+        self.assertEqual(code, 0, rep)
+        self.assertIn("Friday Evening Run", " ".join(rep["warnings"]))

@@ -68,7 +68,7 @@ Format by output extension or `--to`. `--as-route` makes one route per track seg
 - Source: AWS Terrain Tiles, Terrarium encoding, `https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png`. Elevation = R x 256 + G + B / 256 - 32768 meters. The dataset is a public mosaic of sources such as SRTM, USGS 3DEP/NED, GMTED and ETOPO1; resolution and accuracy vary by region (finer in the US than in many other places).
 - Bilinear interpolation between the four nearest pixels, zoom 14 by default (pixel size about 9.6 m x cos(latitude)); `--zoom 15` is finer.
 - Tiles are cached in the system temp folder (`gpx-file-fixer-tiles`) or `--cache-dir`.
-- `--mode replace` (default) overwrites every elevation and reports the mean and largest difference from the old values; `--mode add` fills only missing values; `--mode strip` removes elevation (no network).
+- `--mode replace` (default) overwrites every elevation and reports the mean and largest difference from the old values; `--mode add` fills only missing values, shifted by the median offset between the recorded values and the terrain model (when 3-150 m) so there is no false step at each join; `--mode strip` removes elevation (no network).
 - Works on waypoint-only files (a POI list, a FIT locations file) as well as tracks and routes; `--tracks-only` leaves waypoints alone.
 - Offline or blocked: exit code 2 and no output file. Never invent elevations; tell the user the tiles could not be reached.
 - Beyond 85 degrees latitude there are no tiles; those points are left unchanged and counted.
