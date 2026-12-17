@@ -14,7 +14,7 @@ test data only and are not part of the installed skill.
 
 What each one covers:
 
-- `real-elemnt-bolt.fit`: a Wahoo ELEMNT BOLT ride with developer data fields and power on 114 positioned records (power is written as a `<power>` extension).
+- `real-elemnt-bolt.fit`: a Wahoo ELEMNT BOLT ride with developer data fields and power on 114 positioned records (power is written as a `<gpxpx:PowerInWatts>` extension).
 - `real-edge-820-bike.fit` with its CSV: a Garmin Edge 820 ride. Positions, altitude and heart rate are checked record by record against the CSV.
 - `real-friday-evening-run.gpx`: an Apple Watch export with two `<extensions>` blocks on each point (cadence and power). Both must survive a round trip.
 
