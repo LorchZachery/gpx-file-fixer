@@ -8,6 +8,14 @@ A chat assistant can't reliably rewrite a file with 5,000 or 100,000 track point
 
 Works with **Claude Code, Claude.ai, ChatGPT, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI** and any agent that supports the open [Agent Skills](https://agentskills.io) format. The scripts are plain Python 3.9+ with no dependencies.
 
+**Quick install** for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents:
+
+```bash
+npx skills add LorchZachery/gpx-file-fixer
+```
+
+The Claude Code plugin, Claude.ai and ChatGPT steps are under [Install](#install).
+
 ## Questions it answers
 
 ### How do I merge GPX files? How do I combine GPX files into one?
@@ -67,20 +75,20 @@ Same file, `split.py --at-waypoint "summit"`:
 
 ## Install
 
-### Claude Code
-
-```text
-/plugin marketplace add LorchZachery/gpx-file-fixer
-/plugin install gpx-file-fixer@gpx-file-fixer
-```
-
-### Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
+### Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
 
 ```bash
 npx skills add LorchZachery/gpx-file-fixer
 ```
 
 This uses the open-source [`skills`](https://github.com/vercel-labs/skills) installer (needs Node.js) and asks which agents to install for.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add LorchZachery/gpx-file-fixer
+/plugin install gpx-file-fixer@gpx-file-fixer
+```
 
 ### Claude.ai and the Claude desktop app
 
