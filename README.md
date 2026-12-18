@@ -1,6 +1,6 @@
 # GPX File Fixer: Merge GPX Files, Convert KML and FIT to GPX, Reduce GPX Points, Add Elevation
 
-An open-source **AI agent skill** that fixes, edits and converts GPS track files. Give your AI assistant a GPX, KML, KMZ, GeoJSON, TCX or Garmin FIT file and ask in plain words: merge these rides, make this file small enough for my GPS, add elevation, cut off the drive home, split this trip by day, turn it around, remove the GPS spikes, strip my timestamps before I share it.
+An open-source **AI agent skill for Claude, ChatGPT and Codex** that fixes, edits and converts GPS track files. Give your AI assistant a GPX, KML, KMZ, GeoJSON, TCX or Garmin FIT file and ask in plain words: merge these rides, make this file small enough for my GPS, add elevation, cut off the drive home, split this trip by day, turn it around, remove the GPS spikes, strip my timestamps before I share it.
 
 **[GPX file fixer guide and FAQ on lorchlabs.com](https://lorchlabs.com/skills/gpx-file-fixer)**
 
