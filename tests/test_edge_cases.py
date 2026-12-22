@@ -198,7 +198,7 @@ class StandaloneScripts(unittest.TestCase):
 
     def test_help_and_version(self):
         names = sorted(f for f in os.listdir(SCRIPTS) if f.endswith(".py") and f != "gpxkit.py")
-        self.assertEqual(names, ["clean.py", "convert.py", "elevation.py", "info.py", "merge.py",
+        self.assertEqual(names, ["clean.py", "convert.py", "elevation.py", "find_files.py", "info.py", "merge.py",
                                  "privacy.py", "reverse.py", "simplify.py", "split.py", "trim.py"])
         for name in names:
             r = subprocess.run([sys.executable, os.path.join(SCRIPTS, name), "--help"],
