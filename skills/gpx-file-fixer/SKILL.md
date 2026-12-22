@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library for the scripts. Network access to elevation-tiles-prod.s3.amazonaws.com is needed only to add elevation; everything else works offline.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.2"
+  version: "1.1.0"
 ---
 
 # GPX File Fixer
@@ -24,7 +24,9 @@ Fix, edit and convert GPS track files (GPX, KML, KMZ, GeoJSON, TCX, FIT) with de
 
 ## Running the scripts
 
-Scripts live in `scripts/` next to this file and need only Python 3.9+. Paths here are relative to this skill's folder: run from there or use full paths, for example `python3 scripts/info.py ~/Downloads/ride.gpx`. Every script has `--help`, prints a markdown report by default and JSON with `--json`.
+Scripts live in `scripts/` next to this file and need only Python 3.9+. Paths here are relative to this skill's folder: run from there or use full paths, for example `python3 scripts/info.py ~/Downloads/ride.gpx`. Every script has `--help`, prints a markdown report by default and JSON with `--json`. On Windows, use `py` (or `python`) if `python3` isn't found.
+
+**The user didn't say where the file is?** Don't ask for a path. Run `info.py` with no file (or `find_files.py`, with a folder to look in another place): it lists the likely files in Downloads, Desktop and Documents, newest first, with the next command. Name the one you are about to use, so the user can say if it's the wrong one. It reads only file names and the names inside zips.
 
 Exit codes: 0 done; 1 bad input or arguments (the message says why); 2 network needed for elevation tiles and not available (no file written).
 

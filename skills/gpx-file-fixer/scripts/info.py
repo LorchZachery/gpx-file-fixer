@@ -159,9 +159,12 @@ def render(rep):
 
 def main(argv=None):
     p = gk.parser(__doc__.split("\n\n")[0], __doc__.split("\n\n", 1)[1])
-    p.add_argument("inputs", nargs="+", help="GPX, KML, KMZ, GeoJSON, TCX or FIT file(s)")
+    p.add_argument("inputs", nargs="*", help="GPX, KML, KMZ, GeoJSON, TCX or FIT file(s)")
     p.add_argument("--gap-minutes", type=float, default=5.0, help="report time gaps longer than this (default 5)")
     args = p.parse_args(argv)
+    if not args.inputs:
+        import find_files
+        return find_files.main(["--json"] if args.json else [])
     rep = {"tool": "info", "files": []}
     failed = 0
     for path in args.inputs:
@@ -180,4 +183,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

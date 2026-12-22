@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from xml.sax.saxutils import escape, quoteattr
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 EARTH_RADIUS_M = 6371008.8  # IUGG mean radius
 FT_PER_M = 3.28084
 M_PER_MI = 1609.344
